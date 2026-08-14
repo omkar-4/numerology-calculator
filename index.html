@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anka Shastra — Vedic Numerology</title>
+    <meta name="description" content="Numerology calculator rooted in ancient Indian Sankhya Shastra and Navagraha planetary associations. Compute your Moolank, Bhagyank, Naamank, and full life reading." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+
+    <!-- ── Header ────────────────────────────────────────────────── -->
+    <header id="header">
+      <h1>अंक शास्त्र</h1>
+      <p class="subtitle">Anka Shastra — The Science of Numbers</p>
+    </header>
+
+    <!-- ── Input Section ─────────────────────────────────────────── -->
+    <section id="section-input" class="section">
+      <div class="input-grid">
+        <div class="input-group input-name-group">
+          <label for="input-name">Name</label>
+          <input type="text" id="input-name" placeholder="Enter your name" autocomplete="off" spellcheck="false" />
+          <span class="input-hint">English or देवनागरी</span>
+        </div>
+        <div class="input-group">
+          <label for="input-day">Day</label>
+          <input type="number" id="input-day" min="1" max="31" placeholder="DD" />
+        </div>
+        <div class="input-group">
+          <label for="input-month">Month</label>
+          <input type="number" id="input-month" min="1" max="12" placeholder="MM" />
+        </div>
+        <div class="input-group">
+          <label for="input-year">Birth Year</label>
+          <input type="number" id="input-year" min="1" max="9999" placeholder="YYYY" />
+        </div>
+        <div class="input-group input-forecast-group">
+          <label for="input-forecast-year">Predict Year</label>
+          <input type="number" id="input-forecast-year" min="1" max="9999" placeholder="e.g. 2027" />
+          <span class="input-hint">Any past or future year</span>
+        </div>
+      </div>
+      <div class="input-actions">
+        <button id="btn-save" class="btn-secondary">Save Profile</button>
+      </div>
+    </section>
+
+    <!-- ── Empty State ───────────────────────────────────────────── -->
+    <section id="section-empty" class="section">
+      <div class="empty-state">
+        <div class="empty-icon">९</div>
+        <p>Enter your date of birth to begin.</p>
+      </div>
+    </section>
+
+    <!-- ── Results ───────────────────────────────────────────────── -->
+    <div id="section-results" class="hidden">
+
+      <!-- Core Numbers -->
+      <section class="section" id="section-core">
+        <h2>Core Numbers</h2>
+        <div class="core-grid">
+          <div class="core-card">
+            <div class="core-label">मूलांक<br/><span class="core-label-en">Moolank — Root</span></div>
+            <div class="core-value" id="val-moolank">—</div>
+            <div class="core-compound" id="val-moolank-compound"></div>
+          </div>
+          <div class="core-card">
+            <div class="core-label">भाग्यांक<br/><span class="core-label-en">Bhagyank — Destiny</span></div>
+            <div class="core-value" id="val-bhagyank">—</div>
+            <div class="core-compound" id="val-bhagyank-compound"></div>
+          </div>
+          <div class="core-card">
+            <div class="core-label">नामांक<br/><span class="core-label-en">Naamank — Name</span></div>
+            <div class="core-value" id="val-naamank">—</div>
+            <div class="core-compound" id="val-naamank-compound"></div>
+            <div class="core-system" id="val-naamank-system"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ruling Planet -->
+      <section class="section" id="section-planet">
+        <h2>Ruling Graha</h2>
+        <div class="planet-card">
+          <div class="planet-header">
+            <div class="planet-sanskrit" id="planet-name">—</div>
+            <div class="planet-english" id="planet-english">—</div>
+          </div>
+          <div class="planet-meaning" id="planet-meaning">—</div>
+          <div class="planet-details">
+            <div class="planet-detail"><span class="detail-label">Day</span><span id="planet-day">—</span></div>
+            <div class="planet-detail"><span class="detail-label">Tattva</span><span id="planet-element">—</span></div>
+            <div class="planet-detail"><span class="detail-label">Color</span><span id="planet-color">—</span></div>
+            <div class="planet-detail"><span class="detail-label">Ratna</span><span id="planet-gemstone">—</span></div>
+          </div>
+          <div class="planet-mantra">
+            <span class="detail-label">Bīja Mantra</span>
+            <div id="planet-mantra" class="mantra-text">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personality & Life Reading -->
+      <section class="section" id="section-reading">
+        <h2 id="pred-title">—</h2>
+
+        <div class="reading-block">
+          <h3>Nature</h3>
+          <p id="pred-personality">—</p>
+        </div>
+
+        <div class="reading-columns">
+          <div class="reading-block">
+            <h3>Strengths</h3>
+            <ul id="pred-strengths"></ul>
+          </div>
+          <div class="reading-block">
+            <h3>Shadows</h3>
+            <ul id="pred-shadows"></ul>
+          </div>
+        </div>
+
+        <div class="reading-block">
+          <h3>Vocation</h3>
+          <p id="pred-career">—</p>
+        </div>
+
+        <div class="reading-block">
+          <h3>Body</h3>
+          <p id="pred-health">—</p>
+        </div>
+
+        <div class="reading-block">
+          <h3>Bonds</h3>
+          <p id="pred-relationships">—</p>
+        </div>
+
+        <div class="reading-block">
+          <h3>Dharmic Path</h3>
+          <p id="pred-spiritual">—</p>
+        </div>
+      </section>
+
+      <!-- Moolank–Bhagyank Combination -->
+      <section class="section" id="section-combination">
+        <h2>Moolank–Bhagyank Interplay</h2>
+        <p id="combination-reading">—</p>
+      </section>
+
+      <!-- Karmic Debt -->
+      <section class="section" id="karmic-section" style="display:none;">
+        <h2>Karmic Debt</h2>
+        <p id="karmic-content" class="karmic-text">—</p>
+      </section>
+
+      <!-- Personal Cycles -->
+      <section class="section" id="section-cycles">
+        <h2>Personal Cycles</h2>
+        <div class="cycles-grid">
+          <div class="cycle-card cycle-year">
+            <div class="cycle-label">Personal Year</div>
+            <div class="cycle-value" id="val-personal-year">—</div>
+            <div class="cycle-theme" id="val-personal-year-theme">—</div>
+            <p class="cycle-desc" id="val-personal-year-desc">—</p>
+          </div>
+          <div class="cycle-card">
+            <div class="cycle-label">Personal Month</div>
+            <div class="cycle-value" id="val-personal-month">—</div>
+          </div>
+          <div class="cycle-card">
+            <div class="cycle-label">Personal Day</div>
+            <div class="cycle-value" id="val-personal-day">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Year Forecast -->
+      <section class="section" id="section-forecast">
+        <h2>Year Forecast — <span id="forecast-year-label">—</span></h2>
+        <div class="forecast-header">
+          <div class="forecast-ruling">Ruling Energy: <strong id="forecast-ruling">—</strong></div>
+          <div class="forecast-number">Personal Year Number: <strong id="forecast-number">—</strong></div>
+        </div>
+        <div class="reading-block">
+          <h3>Overview</h3>
+          <p id="forecast-overview">—</p>
+        </div>
+        <div class="reading-block">
+          <h3>Career & Wealth</h3>
+          <p id="forecast-career">—</p>
+        </div>
+        <div class="reading-block">
+          <h3>Relationships</h3>
+          <p id="forecast-relationships">—</p>
+        </div>
+        <div class="reading-block">
+          <h3>Health</h3>
+          <p id="forecast-health">—</p>
+        </div>
+        <div class="reading-block">
+          <h3>Counsel</h3>
+          <p id="forecast-counsel" class="counsel-text">—</p>
+        </div>
+      </section>
+
+      <!-- Number Grid -->
+      <section class="section" id="section-grid">
+        <h2>Number Grid</h2>
+        <p class="grid-hint">Numbers from your date of birth mapped to the Vedic square. Present numbers are your innate strengths. Missing numbers are areas for conscious development.</p>
+        <div class="grid-container">
+          <div class="number-grid" id="number-grid"></div>
+        </div>
+        <div id="missing-numbers" class="missing-list"></div>
+      </section>
+
+      <!-- Harmony -->
+      <section class="section" id="section-harmony">
+        <h2>Internal Harmony</h2>
+        <p class="harmony-hint">How your core numbers relate through the Mitra-Śatru (friendship-enmity) matrix from Bṛhat Parāśara Horā Śāstra.</p>
+        <div class="harmony-grid">
+          <div class="harmony-item">
+            <div class="harmony-label">Moolank ↔ Bhagyank</div>
+            <div class="harmony-value" id="harmony-mb">—</div>
+          </div>
+          <div class="harmony-item">
+            <div class="harmony-label">Moolank ↔ Naamank</div>
+            <div class="harmony-value" id="harmony-mn">—</div>
+          </div>
+          <div class="harmony-item">
+            <div class="harmony-label">Bhagyank ↔ Naamank</div>
+            <div class="harmony-value" id="harmony-bn">—</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ── Saved Profiles ────────────────────────────────────────── -->
+    <section class="section" id="section-profiles">
+      <h2>Saved Profiles</h2>
+      <div id="profiles-list"></div>
+    </section>
+
+    <!-- ── Footer ────────────────────────────────────────────────── -->
+    <footer id="footer">
+      <p>Rooted in Sankhya Shastra · Bṛhat Parāśara Horā Śāstra · Kaṭapayādi · Sūrya Siddhānta</p>
+    </footer>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
